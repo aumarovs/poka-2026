@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ekran · Xayr, 2026-yil!</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="base.css">
+<style>
+/* 1u = 1/1920 ширины экрана 16:9, вся сцена масштабируется под проектор */
+:root{--u:min(100vw / 1920,100vh / 1080)}
+body{height:100vh;overflow:hidden;font-size:calc(24*var(--u))}
+#app{position:relative;z-index:1;height:100vh;display:grid;grid-template:minmax(0,1fr)/calc(560*var(--u)) minmax(0,1fr);gap:calc(56*var(--u));padding:calc(64*var(--u)) calc(64*var(--u)) calc(44*var(--u))}
+aside{display:flex;flex-direction:column}
+.logo{width:calc(330*var(--u))}
+h1{font-size:calc(104*var(--u));line-height:.94;letter-spacing:-.05em;margin-top:calc(44*var(--u))}
+h1 span{white-space:nowrap}
+.sub{font:700 calc(43*var(--u))/1.1 "SB Sans Display",Arial,sans-serif;color:var(--g);margin-top:calc(16*var(--u))}
+.q{font:600 calc(29*var(--u))/1.25 "SB Sans Text",Arial,sans-serif;margin-top:calc(28*var(--u))}
+.qr{color:var(--soft);font-size:calc(24*var(--u));margin-top:calc(8*var(--u))}
+.scan{position:relative;margin-top:auto;display:flex;align-items:flex-end;gap:calc(20*var(--u))}
+#qr{flex:none;width:calc(350*var(--u));aspect-ratio:1;background:#fff;border-radius:calc(28*var(--u));padding:calc(12*var(--u))}
+#qr svg{display:block;width:100%;height:100%}
+.scan img{height:calc(400*var(--u))}
+.how{font:700 calc(25*var(--u))/1.2 "SB Sans Display",Arial,sans-serif;margin-top:calc(18*var(--u))}
+.how span{display:block;font:400 calc(21*var(--u))/1.3 "SB Sans Text",Arial,sans-serif;color:var(--soft)}
+section{display:flex;flex-direction:column;gap:calc(24*var(--u))}
+#wall{position:relative;flex:1;display:grid;min-height:0;grid-template:repeat(var(--rows,3),minmax(0,1fr))/repeat(var(--cols,5),minmax(0,1fr));gap:calc(20*var(--u))}
+.note{position:relative;display:flex;flex-direction:column;gap:calc(12*var(--u));border-radius:calc(14*var(--u));padding:calc(20*var(--u));color:var(--dark);transform:rotate(var(--tilt));box-shadow:0 calc(10*var(--u)) calc(24*var(--u)) #0005;overflow:hidden}
+.note .face{flex:none;width:calc(46*var(--u))}
+.note p{font-weight:600;line-height:1.2;overflow-wrap:anywhere;white-space:pre-line}
+.note.in{animation:in .6s cubic-bezier(.2,1.4,.4,1)}
+.note button{position:absolute;top:0;right:0;width:44px;height:44px;font-size:26px;line-height:1;background:none;color:var(--dark);opacity:0}
+.note:hover button,.note button:focus-visible{opacity:1}
+#big{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:#1D2633b8}
+#big .note{width:calc(980*var(--u));min-height:calc(500*var(--u));padding:calc(52*var(--u));gap:calc(34*var(--u));border-radius:calc(30*var(--u));--tilt:-2deg;animation:in .6s cubic-bezier(.2,1.4,.4,1)}
+#big .face{width:calc(130*var(--u))}
+#empty{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;font:700 calc(48*var(--u))/1.1 "SB Sans Display",Arial,sans-serif}
+#empty img{height:calc(480*var(--u));margin-bottom:calc(28*var(--u))}
+#empty span{font:400 calc(30*var(--u)) "SB Sans Text",Arial,sans-serif;color:var(--soft);margin-top:calc(10*var(--u))}
+footer{display:flex;align-items:center;gap:calc(20*var(--u));min-height:calc(56*var(--u))}
+#bar{flex:1;display:flex;gap:calc(6*var(--u))}
+#bar div{flex:var(--n) 1 0;min-width:calc(110*var(--u));height:calc(56*var(--u));border-radius:calc(14*var(--u));color:var(--dark);display:flex;align-items:center;justify-content:center;gap:calc(14*var(--u));font:700 calc(30*var(--u)) "SB Sans Display",Arial,sans-serif;transition:flex .6s}
+#bar .face{width:calc(38*var(--u))}
+#pages{color:var(--soft);white-space:nowrap}
+#tools{position:fixed;right:16px;bottom:16px;z-index:6;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;opacity:0;transition:opacity .2s}
+.awake #tools,#tools:focus-within{opacity:1}
+body:not(.awake){cursor:none}
+#tools button,#toast button{min-height:44px;padding:8px 16px;border-radius:12px;background:#fff;color:var(--dark);font-size:15px}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50%;z-index:7;display:flex;align-items:center;gap:16px;background:#0e141d;border-radius:16px;padding:10px 10px 10px 20px;font-size:17px}
+#net{position:fixed;top:36px;right:20px;z-index:7;background:var(--y);color:var(--dark);border-radius:10px;padding:8px 14px;font-size:16px;font-weight:600}
+dialog{border:0;border-radius:24px;padding:28px;max-width:460px;color:var(--dark);background:#fff;font-size:17px}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:24px;line-height:1.15}dialog input{width:100%;height:48px;margin-top:16px;padding:0 14px;font:inherit;border:2px solid #C6CFDA;border-radius:12px;background:#fff;color:inherit}
+dialog p{margin-top:10px}
+dialog div{display:flex;gap:10px;margin-top:20px}dialog button{min-height:48px;padding:8px 20px;border-radius:12px;background:#EBECF4;color:var(--dark)}dialog .main{background:var(--purple);color:#fff}
+@keyframes in{from{transform:scale(.3) rotate(12deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside>
+    <img class="logo" src="assets/logo.svg" alt="School 21">
+    <h1>Xayr, <span>2026-yil!</span></h1>
+    <p class="sub" lang="ru">Пока, 2026&nbsp;год!</p>
+    <p class="q">Bu yil qanday ötdi va nimasi bilan esda qoldi?</p>
+    <p class="qr" lang="ru">Как прошёл этот год и чем запомнился?</p>
+    <div class="scan"><div id="qr"></div><img src="assets/boy.webp" alt=""></div>
+    <p class="how">QR-kodni skanerlang va stiker qoldiring<span lang="ru">Сканируй QR-код и оставь свой стикер</span></p>
+  </aside>
+  <section>
+    <div id="wall"></div>
+    <footer><div id="bar"></div><div id="pages"></div></footer>
+  </section>
+</div>
+<div id="big" hidden></div>
+<div id="tools">
+  <button id="full">Во весь экран</button>
+  <button id="csv">Скачать ответы</button>
+  <button id="clear">Удалить все</button>
+</div>
+<div id="toast" hidden role="status"><span>Стикер убран с экрана</span><button id="undo">Вернуть</button></div>
+<div id="net" hidden role="status">Нет связи, пробую снова…</div>
+<dialog id="ask"><form method="dialog"><h2>Введи ключ экрана</h2><p>Он есть в личной ссылке на этот экран, после знака #.</p><input id="key" autocomplete="off"><div><button class="main">Открыть</button></div></form></dialog>
+<dialog id="sure"><form method="dialog"><h2>Удалить все стикеры?</h2><p>Вернуть их будет нельзя. Удобно перед началом, чтобы убрать пробные.</p><div><button value="yes">Удалить все</button><button class="main" value="no">Оставить</button></div></form></dialog>
+<script src="config.js"></script><script src="api.js"></script><script src="faces.js"></script><script src="assets/qrcode.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const KEY = 'bye2026-key', PAGE = 15, POLL = 2000, SPOT = 5000, TURN = 12000;
+  const wall = $('wall'), big = $('big');
+  let key = '', notes = [], known = null, page = 0, lastHidden = null, hiding = new Map();
+  const queue = [];
+  let showing = false;
+
+  festive(60);
+
+  // Ключ приходит в ссылке после # и сразу убирается из адресной строки, чтобы его не было видно на проекторе.
+  try { key = localStorage.getItem(KEY) || ''; } catch {}
+  if (location.hash.length > 1) {
+    setKey(decodeURIComponent(location.hash.slice(1)));
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function setKey(k) { key = k.trim(); try { localStorage.setItem(KEY, key); } catch {} }
+
+  // QR: скруглённые модули, уровень H, знак 21 в центре.
+  {
+    const link = new URL('./', location.href);
+    link.hash = ''; link.search = '';
+    const q = qrcode(0, 'H'); q.addData(link.href); q.make();
+    const n = q.getModuleCount(), pad = 2, hole = Math.floor(n * .11), mid = (n - 1) / 2;
+    let cells = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+      if (q.isDark(y, x) && !(Math.abs(x - mid) <= hole && Math.abs(y - mid) <= hole))
+        cells += `<rect x="${x + pad}" y="${y + pad}" width="1.02" height="1.02" rx=".22"/>`;
+    const w = hole * 2 + .4;
+    $('qr').innerHTML = `<svg viewBox="0 0 ${n + pad * 2} ${n + pad * 2}" fill="#1D2633" role="img" aria-label="${link.href}">${cells}` +
+      `<rect x="${mid + pad + .5 - w / 2}" y="${mid + pad + .5 - w / 2}" width="${w}" height="${w}" rx="1" />` +
+      `<image href="assets/mark.svg" x="${mid + pad + .5 - w * .36}" y="${mid + pad + .5 - w * .36}" width="${w * .72}" height="${w * .72}"/></svg>`;
+  }
+
+  function sticker(n) {
+    const el = document.createElement('article');
+    el.className = `note ${'gyr'.includes(n.c) ? n.c : 'y'}`;
+    el.dataset.id = n.id;
+    el.style.setProperty('--tilt', `${(parseInt(n.id.slice(-2), 16) % 7 - 3) * .5 || .5}deg`);
+    el.innerHTML = face('gyr'.includes(n.c) ? n.c : 'y');
+    const p = document.createElement('p');
+    p.textContent = n.t;
+    el.append(p);
+    return el;
+  }
+  // Подбирает самый крупный кегль, при котором текст помещается на стикер и слова не рвутся.
+  function fit(el, max) {
+    const p = el.querySelector('p'), u = Math.min(innerWidth / 1920, innerHeight / 1080);
+    let size = max;
+    p.style.overflowWrap = 'normal';
+    const set = () => { p.style.fontSize = size * u + 'px'; };
+    set();
+    while (size > 18 && p.scrollWidth > p.clientWidth + 1) { size -= 2; set(); }
+    p.style.overflowWrap = '';
+    while (size > 14 && el.scrollHeight > el.clientHeight + 1) { size -= 2; set(); }
+  }
+
+  let drawn = '';
+  function draw(fresh) {
+    const list = notes.filter(n => !queue.includes(n));
+    const pages = Math.max(1, Math.ceil(list.length / PAGE));
+    page %= pages;
+    const part = list.slice(page * PAGE, (page + 1) * PAGE);
+    const sign = part.map(n => n.id).join() + `|${innerWidth}x${innerHeight}|${list.length > 0}`;
+    if (sign !== drawn) {
+      drawn = sign;
+      const count = pages > 1 ? PAGE : part.length;
+      const cols = count <= 4 ? 2 : count <= 9 ? 3 : count <= 12 ? 4 : 5;
+      wall.style.setProperty('--cols', cols);
+      wall.style.setProperty('--rows', Math.max(2, Math.ceil(count / cols)));
+      wall.replaceChildren(...part.map(n => {
+        const el = sticker(n);
+        if (n.id === fresh) el.classList.add('in');
+        const x = document.createElement('button');
+        x.textContent = '×'; x.title = 'Убрать стикер с экрана'; x.setAttribute('aria-label', x.title);
+        x.addEventListener('click', () => hide(n.id, true));
+        el.append(x);
+        return el;
+      }));
+      wall.querySelectorAll('.note').forEach(el => fit(el, cols === 2 ? 52 : cols === 3 ? 42 : 32));
+      if (!list.length) {
+        const e = document.createElement('div');
+        e.id = 'empty';
+        e.innerHTML = '<img src="assets/party.webp" alt="">Birinçi böling!<span lang="ru">Оставь первый стикер</span>';
+        wall.append(e);
+      }
+    }
+    $('pages').textContent = pages > 1 ? `${page + 1} / ${pages}` : '';
+    $('bar').replaceChildren(...['g', 'y', 'r'].map(c => {
+      const d = document.createElement('div'), n = notes.filter(x => x.c === c).length;
+      d.className = c; d.style.setProperty('--n', Math.max(n, .01));
+      d.innerHTML = face(c); d.append(n);
+      return d;
+    }));
+  }
+
+  // Новый стикер сначала крупно, затем на стену. Если пришло много сразу, показ ускоряется.
+  function next() {
+    if (showing || !queue.length) return;
+    const n = queue[0];
+    showing = true;
+    const el = sticker(n);
+    el.style.removeProperty('--tilt');
+    big.replaceChildren(el); big.hidden = false;
+    fit(el, 76);
+    setTimeout(() => {
+      big.hidden = true; showing = false;
+      const i = queue.indexOf(n);
+      if (i >= 0) queue.splice(i, 1);
+      page = 0; draw(n.id); next();
+    }, queue.length > 6 ? 1200 : queue.length > 2 ? 2500 : SPOT);
+  }
+
+  function take(all) {
+    const live = all.filter(n => !(hiding.has(n.id) ? hiding.get(n.id) : n.h)).sort((a, b) => b.ts - a.ts || (a.id < b.id ? 1 : -1));
+    // Тот же объект для того же стикера: очередь сравнивает по ссылке.
+    const old = new Map(notes.map(n => [n.id, n]));
+    notes = live.map(n => old.get(n.id) || n);
+    for (let i = queue.length; i--;) if (!notes.includes(queue[i]) && !(showing && i === 0)) queue.splice(i, 1);
+    if (known) for (const n of [...notes].reverse()) if (!known.has(n.id)) queue.push(n);
+    known = known || new Set();
+    all.forEach(n => known.add(n.id));
+    next(); draw();
+  }
+
+  async function hide(id, on) {
+    hiding.set(id, on);
+    notes = notes.filter(n => n.id !== id);
+    if (on) { lastHidden = id; $('toast').hidden = false; clearTimeout(hide.t); hide.t = setTimeout(() => { $('toast').hidden = true; }, 8000); }
+    draw();
+    try { await bye.call('hide', { k: key, id, on }, 4); } catch { $('net').hidden = false; }
+    // Небольшая пауза: опрос, начатый до правки, не должен вернуть стикер.
+    setTimeout(() => { if (hiding.get(id) === on) hiding.delete(id); }, 25000);
+  }
+  $('undo').addEventListener('click', () => { $('toast').hidden = true; hide(lastHidden, false); });
+
+  let epoch = 0;
+  async function poll() {
+    const mine = epoch;
+    try {
+      const r = await bye.call('list', { k: key });
+      if (mine === epoch) take(r.notes);
+      $('net').hidden = true;
+    } catch (e) {
+      if (e.message === 'key') {
+        await new Promise(ok => { $('ask').addEventListener('close', ok, { once: true }); $('ask').showModal(); });
+        setKey($('key').value);
+      } else $('net').hidden = false;
+    }
+    setTimeout(poll, bye.demo ? 500 : POLL);
+  }
+
+  $('clear').addEventListener('click', () => { $('sure').returnValue = ''; $('sure').showModal(); });
+  $('sure').addEventListener('close', async () => {
+    if ($('sure').returnValue !== 'yes') return;
+    try {
+      await bye.call('clear', { k: key }, 3);
+      epoch++; notes = []; queue.length = 0; draw();
+    } catch { $('net').hidden = false; }
+  });
+  $('csv').addEventListener('click', () => {
+    const names = { g: 'Хорошо', y: 'Нормально', r: 'Плохо' };
+    // Апостроф не даёт Excel принять текст гостя за формулу.
+    const cell = s => `"${(/^[=+\-@\t]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`;
+    const rows = [['Время', 'Стикер', 'Ответ'], ...[...notes].reverse().map(n => [new Date(n.ts).toLocaleString('ru'), names[n.c], n.t])];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n')], { type: 'text/csv' }));
+    a.download = 'poka-2026.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+  $('full').addEventListener('click', full);
+  const wake = () => { document.body.classList.add('awake'); clearTimeout(wake.t); wake.t = setTimeout(() => document.body.classList.remove('awake'), 3000); };
+  ['mousemove', 'pointerdown', 'keydown'].forEach(e => addEventListener(e, wake));
+  addEventListener('resize', () => draw());
+  setInterval(() => { if (!showing && !wall.matches(':hover')) { page++; draw(); } }, TURN);
+
+  draw();
+  document.fonts.ready.then(() => { drawn = ''; draw(); });
+  poll();
+}
+</script>
+</body>
+</html>

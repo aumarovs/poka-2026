@@ -1,0 +1,28 @@
+@font-face{font-family:"SB Sans Display";src:url(assets/SBSansDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"SB Sans Text";src:url(assets/SBSansText-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SB Sans Text";src:url(assets/SBSansText-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:dark;--bg:#1D2633;--ink:#fff;--soft:#C6CFDA;--dark:#1D2633;--g:#44EB99;--y:#FFC540;--r:#FF6B70;--purple:#861BE3;--line:#ffffff10}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:400 16px/1.45 "SB Sans Text",Arial,sans-serif;
+  background:
+    radial-gradient(60vmax 60vmax at -5% -5%,#861be399,transparent 70%),
+    radial-gradient(55vmax 55vmax at 105% 105%,#44eb9955,transparent 70%),
+    linear-gradient(var(--line) 2px,transparent 2px) 0 0/72px 72px,
+    linear-gradient(90deg,var(--line) 2px,transparent 2px) 0 0/72px 72px,var(--bg);
+  background-attachment:fixed;overflow-x:clip}
+h1,h2,button,b{font-family:"SB Sans Display",Arial,sans-serif;font-weight:700}
+h1,h2,p{margin:0}
+button{font-size:16px;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #2EC5FF;outline-offset:3px}
+[hidden]{display:none!important}
+.face{display:block;fill:var(--dark)}
+.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}
+.garland{position:fixed;inset:0 0 auto;height:26px;display:flex;justify-content:space-between;overflow:hidden;pointer-events:none;border-top:4px solid #2b7a55;z-index:3}
+.garland i{flex:none;width:12px;height:17px;border-radius:4px 4px 7px 7px;background:var(--c);box-shadow:0 0 14px var(--c);animation:lamp 2.4s infinite;margin-inline:9px}
+.garland i:nth-child(4n+1){--c:#FF4A50}.garland i:nth-child(4n+2){--c:#FFC540;animation-delay:-.6s}
+.garland i:nth-child(4n+3){--c:#44EB99;animation-delay:-1.2s}.garland i:nth-child(4n){--c:#2EC5FF;animation-delay:-1.8s}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;background:#fff;border-radius:2px;animation:fall linear infinite}
+@keyframes lamp{50%{opacity:.35}}
+@keyframes fall{to{transform:translate(40px,calc(100vh + 24px)) rotate(200deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.snow{display:none}}
